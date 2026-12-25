@@ -1,5 +1,7 @@
 # meerkat-watch
 
+**Live Dashboard:** https://meerkat-watch.streamlit.app/
+
 Phishing detection and staff training for small businesses, run from one console by the
 IT provider that looks after them. It's a prototype: the companies, people and emails
 in it are all made up.
