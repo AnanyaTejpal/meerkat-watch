@@ -1,0 +1,145 @@
+:root{
+  --navy:#211713; --navy2:#2b1e18; --card:#30221b; --line:#4d382c;
+  --teal:#f0a052; --teal-d:#d98739; --ink:#f6e9d9; --muted:#c3a88f;
+  --base:#9fc0cf; --safe:#a5bf68; --susp:#e6b74a; --danger:#f08268;
+  --sky1:#3d2140; --sky2:#c4552f; --sun:#ffc36b; --hill1:#3a2219; --hill2:#22140e;
+  --leaf1:#f0762e; --leaf2:#ffb84d; --leaf3:#b83a22;
+  --fur:#dca66c; --fur-d:#b67d48; --fur-l:#fbe8c9; --mask:#4d2f20; --patch:#8a5a38;
+  --cheek:#ee8f7a; --scarf:#d8482f; --scarf-d:#a83220; --dust:#d9a066;
+}
+h1,h2{font-family:Georgia,'Times New Roman',serif}
+button,.btn,.btn:hover{color:#2a1608}
+
+header,.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky1),var(--sky2));border-bottom:0}
+header{padding:34px 20px 64px}
+header .wrap,.hero .wrap{position:relative;z-index:1;pointer-events:none}
+header .wrap a,.hero .wrap a{pointer-events:auto}
+header h1{font-size:36px;color:#fff1de} header .sub{color:#ffe6cd;max-width:330px}
+.scene{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:100%}
+
+.console{max-width:1160px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr);column-gap:22px}
+.console>*{grid-column:1/-1}
+.console>.half1{grid-column:1} .console>.half2{grid-column:2}
+.console h2{border:0;padding:0;font-size:19px}
+
+.mk{overflow:visible;display:block}
+.mk *{transform-box:view-box}
+.mk-body{transform-origin:50px 124px;animation:breathe 3s ease-in-out var(--d) infinite}
+.mk-head{transform-origin:50px 60px;animation:look 8s ease-in-out var(--d) infinite}
+.mk-eyes{transform-origin:50px 35px;animation:blink 4.2s linear var(--d) infinite}
+.mk-tail{transform-origin:64px 114px;animation:sway 2.6s ease-in-out var(--d) infinite}
+.mk-arm{transform-origin:65px 82px;animation:wave 2.8s ease-in-out var(--d) infinite}
+.mk-gaze{transition:transform .18s ease-out}
+.mk-ear{transform-origin:28px 33px;animation:ear 5.3s linear var(--d) infinite} .mk-ear.r{transform-origin:72px 33px;animation-duration:6.7s}
+.mk-nose{transform-origin:50px 44px;animation:sniff 3.7s linear var(--d) infinite}
+.mk-bang{transform-origin:91px 40px;animation:bang .9s ease-in-out infinite}
+.mk-all{transform-origin:50px 126px}
+.alarm .mk-all{animation:shiver 2.4s linear infinite}
+.digging .mk-all{animation:dig .32s ease-in-out var(--d) infinite}
+.hopping .mk-all{animation:hop .7s ease-in-out var(--d) infinite}
+.pop{animation:pop 9s ease-in-out var(--d) infinite}
+
+.scene .mk:not(.pop) .mk-all{animation:duck 24s ease-in-out infinite}
+.scene .mk:nth-of-type(2n) .mk-all{animation-delay:.18s}
+.mk:hover .mk-all,.client:hover .mk-all,.email:hover .who .mk-all,.step:hover .mk-all{animation:jump .7s ease-out}
+.scene .mk.jump .mk-all,.mk.jump .mk-all{animation:flip .8s ease-in-out}
+.mk{cursor:pointer}
+.dirt{opacity:0;animation:dirt .7s ease-out calc(var(--d) + var(--w)) infinite}
+
+.scene *{transform-box:view-box}
+.star{animation:twinkle 3.4s ease-in-out var(--d) infinite}
+.rays{transform-origin:520px 84px;animation:spin 90s linear infinite}
+.halo{transform-origin:520px 84px;animation:pulse 5s ease-in-out infinite}
+.cloud{animation:drift var(--t) linear var(--d) infinite}
+.flock{animation:flock 38s linear -8s infinite} .wing{animation:flap .5s ease-in-out infinite}
+.blade{animation:sway 3s ease-in-out var(--d) infinite}
+.firefly{animation:firefly 6s ease-in-out var(--d) infinite}
+.kite{transform-origin:421px 161px;animation:kite 7s ease-in-out infinite}
+.kite-tail{transform-origin:418px 54px;animation:sway 1.3s ease-in-out infinite}
+.hawk,.hawk-shadow{transform:translateX(-120px);animation:hawk 24s linear infinite}
+.hawk-wings{animation:flap .7s ease-in-out infinite}
+.bfly{width:34px;height:29px;display:block;overflow:visible} .bfly-wings{animation:flutter .22s ease-in-out infinite}
+.lure{flex:none;align-self:center;animation:lure 2.3s ease-in-out infinite}
+.burst{position:fixed;z-index:9;width:12px;height:12px;border-radius:0 80% 10% 80%;pointer-events:none}
+
+.email{animation:slide .5s ease-out calc(var(--i)*70ms) backwards;transition:transform .15s,border-color .15s} .email:hover,.client:hover{transform:translateY(-2px);border-color:var(--teal-d)}
+.client{transition:transform .15s,border-color .15s}
+.b-dangerous{animation:warn 2.2s ease-out infinite}
+.detail.open{animation:slide .3s ease-out}
+.bar>i{transform-origin:left;animation:grow 1s cubic-bezier(.2,1.2,.4,1) backwards}
+.draw{stroke-dasharray:1;animation:draw 2.6s linear}
+.dot{transform-box:fill-box;transform-origin:center;animation:dot .4s ease-out calc(var(--i)*.5s) backwards}
+
+@keyframes duck{0%,64%,100%{transform:none}67%{transform:scale(.96,1.08)}70%,82%{transform:scale(1.14,.52)}85%{transform:scale(.94,1.12)}88%{transform:scale(1.04,.97)}90%{transform:none}}
+@keyframes hawk{0%,64%{transform:translateX(880px)}72%{transform:translate(560px,26px)}78%{transform:translate(330px,30px)}86%,100%{transform:translate(-120px,-20px)}}
+@keyframes ear{0%,40%,48%,100%{transform:none}42%,46%{transform:rotate(-14deg)}44%{transform:rotate(10deg)}}
+@keyframes sniff{0%,70%,82%,100%{transform:none}73%,79%{transform:translateY(-1.2px) scale(1.1)}76%{transform:translateY(.4px)}}
+@keyframes flip{0%,100%{transform:none}12%{transform:scale(1.15,.8)}50%{transform:translateY(-46px) rotate(180deg)}88%{transform:translateY(0) rotate(360deg) scale(1.1,.86)}99.9%{transform:rotate(360deg)}}
+@keyframes dig{0%,100%{transform:rotate(10deg) translateY(2px)}50%{transform:rotate(16deg) translate(3px,6px) scale(1.04,.94)}}
+@keyframes dirt{0%{transform:none;opacity:1}100%{transform:translate(var(--x),var(--y));opacity:0}}
+@keyframes twinkle{0%,100%{opacity:.85}50%{opacity:.15}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.32}}
+@keyframes drift{from{transform:translateX(-90px)}to{transform:translateX(820px)}}
+@keyframes flock{0%{transform:translate(-60px,70px) scale(.8)}100%{transform:translate(860px,14px) scale(1.1)}}
+@keyframes flap{50%{transform:scaleY(.35)}}
+@keyframes flutter{50%{transform:scaleX(.45)}}
+@keyframes firefly{0%,100%{transform:none;opacity:0}30%{transform:translate(14px,-12px);opacity:1}60%{transform:translate(-8px,-24px);opacity:.3}80%{transform:translate(6px,-30px);opacity:.9}}
+@keyframes kite{0%,100%{transform:rotate(-5deg)}40%{transform:rotate(6deg)}65%{transform:rotate(1deg) translateY(-4px)}}
+@keyframes lure{0%,100%{transform:translate(0,0)}25%{transform:translate(16px,-24px)}50%{transform:translate(30px,4px)}75%{transform:translate(10px,14px)}}
+@keyframes slide{from{opacity:0;transform:translateY(14px)}}
+@keyframes warn{0%{box-shadow:0 0 0 0 rgba(240,130,104,.5)}70%,100%{box-shadow:0 0 0 9px rgba(240,130,104,0)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes dot{from{transform:scale(0)}70%{transform:scale(1.6)}}
+@keyframes breathe{50%{transform:scale(1.025,.975)}}
+@keyframes look{0%,30%,100%{transform:none}38%,52%{transform:rotate(-8deg) translateX(-2px)}62%,80%{transform:rotate(8deg) translateX(2px)}88%{transform:translateY(-2px)}}
+@keyframes blink{0%,46%,52%,56%,62%,100%{transform:none}49%,59%{transform:scaleY(.08)}}
+@keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}
+@keyframes wave{0%,45%,100%{transform:rotate(0)}10%,30%{transform:rotate(-22deg)}20%,40%{transform:rotate(10deg)}}
+@keyframes bang{50%{transform:scale(1.25)}}
+@keyframes jump{0%,100%{transform:none}15%{transform:scale(1.12,.86)}50%{transform:translateY(-24px) scale(.95,1.06)}85%{transform:scale(1.08,.92)}}
+@keyframes hop{0%,100%{transform:scale(1.05,.95) rotate(3deg)}50%{transform:translateY(-16px) rotate(-3deg)}}
+@keyframes shiver{0%,80%,100%{transform:none}83%,89%,95%{transform:translateX(-2px)}86%,92%,98%{transform:translateX(2px)}}
+@keyframes pop{0%,80%,100%{transform:translateY(105%)}8%,72%{transform:none}11%{transform:translateY(6%)}}
+@keyframes fall{0%{transform:translate(0,-12px) rotate(0);opacity:0}8%{opacity:1}50%{transform:translate(-34px,95px) rotate(200deg)}90%{opacity:1}100%{transform:translate(-14px,205px) rotate(400deg);opacity:0}}
+@keyframes run{from{transform:translateX(-480px)}to{transform:translateX(100vw)}}
+@keyframes rustle{50%{transform:rotate(1.5deg)}}
+.fall{transform-box:view-box;animation:fall var(--t) linear var(--d) infinite}
+.crown{transform-box:view-box;transform-origin:712px 110px;animation:rustle 5s ease-in-out infinite}
+
+.peek{position:relative}
+.clientbar>[data-mk]{display:contents}
+.mk-peek{position:absolute;right:18px;bottom:100%;width:54px;height:42px;overflow:hidden;pointer-events:none}
+.mk-peek .mk{width:54px;height:70px;animation:pop 9s ease-in-out var(--d) infinite}
+.stat.peek .mk-peek,.fcard.peek .mk-peek{right:14px;width:44px;height:34px} .stat.peek .mk,.fcard.peek .mk{width:44px;height:57px}
+
+.client{position:relative;padding-right:84px} .client>.mk{position:absolute;right:18px;bottom:1px;width:42px;height:55px}
+.client .chip{margin-right:-68px}
+.email .row .who{flex:none;width:44px} .email .who .mk{width:44px;height:57px;margin:-6px 0}
+.email .row .meta{flex:1}
+.emp{gap:8px}
+.emp .face{flex:none;width:46px;height:42px;overflow:hidden} .emp .face .mk{width:50px;height:65px;margin-left:-2px}
+.emp .n{width:150px} .emp .v{width:auto;min-width:70px}
+.watch{display:flex;align-items:flex-end;margin-top:26px} .watch .mk{flex:none;width:76px;height:99px}
+.watch .mk+.mk{width:52px;height:68px;margin-left:-10px}
+.watch p{margin:0 0 44px 8px;background:var(--card);border:1px solid var(--line);border-radius:14px 14px 14px 2px;padding:10px 14px;font-size:14px}
+.verdict{display:flex;gap:14px;align-items:flex-start} .verdict>.mk{flex:none;width:76px;height:99px} .verdict>div{min-width:0}
+.busy{display:flex;gap:6px;align-items:flex-end;padding-top:18px} .busy .mk{width:46px;height:60px}
+.step .mk{width:62px;height:81px;margin-bottom:8px}
+
+.parade{overflow:hidden;height:92px;border-bottom:5px solid var(--hill1);margin-top:20px}
+.parade-run{display:flex;gap:10px;align-items:flex-end;height:100%;width:470px;animation:run 26s linear infinite}
+.parade-run .mk{flex:none;width:46px;height:60px} .parade-run .mk:last-of-type{width:62px;height:80px}
+footer #motion{background:none;border:1px solid var(--line);color:var(--muted);font-weight:400;font-size:12px;padding:5px 12px;border-radius:8px;cursor:pointer;margin:10px 0 0}
+
+.still *,.still *::before{animation:none!important}
+.still .parade-run{margin:auto}
+.still .burst{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.parade-run{margin:auto}}
+.hero .pitch{max-width:400px}
+.hero .sub{max-width:400px;color:#ffe6cd}
+.hero .ghost,.hero .btn.ghost:hover{color:#ffe6cd;border-color:#ffe6cd}
+@media(max-width:1000px){header,.hero{display:flex;flex-direction:column}[data-mk=scene]{order:2}header .wrap,.hero .wrap{width:100%;box-sizing:border-box}header,.hero{padding-bottom:0!important}.scene{position:static;display:block;height:auto;width:100%;margin-top:10px}header .scene{margin-left:-20px;width:calc(100% + 40px);max-width:none}}
+@media(max-width:760px){.console{display:block}.emp .n{width:104px}}
+@media(max-width:480px){.hero h1{font-size:40px;white-space:nowrap}}

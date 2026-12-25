@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>meerkat-watch</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--navy);color:var(--ink);
+       font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--teal)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  /* hero */
+  .hero{padding:64px 0 96px}
+  .hero h1{font-size:64px;margin:4px 0 8px;letter-spacing:.5px}
+  .hero .line{height:4px;width:70px;background:var(--teal);border-radius:3px;margin:12px 0 22px}
+  .hero .pitch{font-size:26px;font-weight:600;max-width:640px;margin:0 0 6px}
+  .hero .sub{color:var(--muted);font-size:17px;max-width:620px}
+  .cta{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-block;background:var(--teal);color:#ffffff;font-weight:700;
+       padding:13px 22px;border-radius:9px;text-decoration:none}
+  .btn:hover{background:var(--teal-d);color:#ffffff}
+  .btn.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+  .btn.ghost:hover{background:rgba(123,140,255,.12);color:var(--teal)}
+  /* sections */
+  section{padding:46px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:24px;margin:0 0 6px}
+  .lead{color:var(--muted);max-width:720px;margin:0 0 24px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center}
+  .stat b{display:block;font-size:30px;color:var(--teal)}
+  .stat span{color:var(--muted);font-size:12.5px}
+  /* flow */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;position:relative}
+  .step .num{color:var(--teal);font-weight:700;font-size:13px}
+  .step h3{margin:6px 0 4px;font-size:16px}
+  .step p{margin:0;color:var(--muted);font-size:13.5px}
+  .step:not(:last-child):after{content:"→";position:absolute;right:-11px;top:50%;
+       transform:translateY(-50%);color:var(--teal);font-weight:700;z-index:1}
+  /* feature cards */
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .fcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;
+         text-decoration:none;color:var(--ink);display:block;transition:border-color .15s}
+  .fcard:hover{border-color:var(--teal)}
+  .fcard h3{margin:0 0 6px;font-size:17px}
+  .fcard p{margin:0;color:var(--muted);font-size:14px}
+  /* measured */
+  .measured{background:var(--navy2);border:1px solid var(--line);border-radius:12px;
+            padding:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .measured .m b{display:block;font-size:28px;color:var(--teal)}
+  .measured .m span{color:var(--muted);font-size:12.5px}
+  .note{color:var(--muted);font-size:13px;margin-top:14px}
+  footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px}
+  @media(max-width:760px){.hero h1{font-size:44px}.hero .pitch{font-size:21px}
+    .stats,.flow,.measured{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}
+    .step:after{display:none}}
+</style>
+<link rel="stylesheet" href="/static/theme.css">
+</head>
+<body>
+
+<div class="hero">
+  <div data-mk="scene"></div>
+  <div class="wrap">
+    <h1>meerkat-watch</h1>
+    <div class="line"></div>
+    <p class="pitch">Phishing detection and staff training for small Indian businesses.</p>
+    <p class="sub">Built for the IT providers who look after several of them at once.</p>
+    <div class="cta">
+      <a class="btn" href="/console">Open the console</a>
+      <a class="btn ghost" href="/report?client=kesarwood">See a sample report</a>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>The problem</h2>
+    <p class="lead">Phishing is the most common starting point for the data breaches IBM
+      studied in India, and online fraud costs people thousands of crores.</p>
+    <div class="stats">
+      <div class="stat peek"><span data-mk="peek"></span><b>₹55,050 cr+</b><span>reported lost to financial cyber fraud in India, 2021–2025</span></div>
+      <div class="stat peek"><span data-mk="peek"></span><b>65.8 lakh+</b><span>financial fraud complaints on the national portal, 2021–2025</span></div>
+      <div class="stat peek"><span data-mk="peek"></span><b>₹25.5 cr</b><span>average cost of a data breach in India, 2026</span></div>
+      <div class="stat peek"><span data-mk="peek"></span><b>19%</b><span>of breaches studied in India began with phishing, the top cause, 2026</span></div>
+    </div>
+    <p class="note">Sources:
+      <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287039">Ministry of Home Affairs, 21 July 2026</a>
+      (first two);
+      <a href="https://in.newsroom.ibm.com/India-Records-its-Highest-Average-Cost-of-a-Data-Breach-2026">IBM
+      Cost of a Data Breach 2026, India</a> (last two).</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow">
+      <div class="step"><span data-mk="glass"></span><div class="num">1</div><h3>Check</h3>
+        <p>Each email is scored on its wording, sender, links and use of internal names.</p></div>
+      <div class="step"><span data-mk="wave"></span><div class="num">2</div><h3>Explain</h3>
+        <p>Flagged emails come with the reasons and what to do next.</p></div>
+      <div class="step"><span data-mk="leaf"></span><div class="num">3</div><h3>Retrain</h3>
+        <p>A classifier learns from the phishing emails it missed.</p></div>
+      <div class="step"><span data-mk="cap"></span><div class="num">4</div><h3>Train staff</h3>
+        <p>Test emails show people what to look for, and each person gets a risk score.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>In the demo</h2>
+    <div class="cards">
+      <a class="fcard peek" href="/console">
+        <span data-mk="peek scarf"></span><h3>Client console</h3>
+        <p>Three example companies, each with its own inbox, staff and risk scores. You can
+          also paste in an email to check it.</p></a>
+      <a class="fcard peek" href="/report?client=kesarwood">
+        <span data-mk="peek scarf"></span><h3>Client report</h3>
+        <p>A printable summary for auditors and insurers: flagged emails, detection rates
+          and training results.</p></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Retraining results</h2>
+    <p class="lead">Five rounds of the retraining loop, scored on made-up emails that were
+      kept out of training.</p>
+    <div class="measured">
+      <div class="m peek"><span data-mk="peek leaf"></span><b>88%</b><span>caught after retraining</span></div>
+      <div class="m peek"><span data-mk="peek leaf"></span><b>38–50%</b><span>caught without it, depending on client</span></div>
+      <div class="m peek"><span data-mk="peek leaf"></span><b>0%</b><span>false positives</span></div>
+      <div class="m peek"><span data-mk="peek leaf"></span><b>8</b><span>phishing tactics tested</span></div>
+    </div>
+    <p class="note">The inbox itself uses fixed rules and works offline.</p>
+  </div>
+</section>
+
+<div data-mk="parade"></div>
+<footer>
+  <div class="wrap">All clients and emails shown are made up.<br><button id="motion">Pause animation</button></div>
+</footer>
+
+<script src="/static/meerkats.js"></script>
+</body>
+</html>
