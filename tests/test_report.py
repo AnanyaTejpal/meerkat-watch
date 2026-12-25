@@ -32,7 +32,7 @@ def test_training_counts_match_the_clients_events():
 
 
 def test_landing_page_quotes_the_measured_loop_results():
-    page = (Path(report.__file__).parent / "static" / "landing.html").read_text("utf-8")
+    page = (Path(report.__file__).parent / "static" / "index.html").read_text("utf-8")
     runs = [loop.run_loop(rounds=5, seed=c["loop_seed"]) for c in data.list_clients()]
     learner = {r["summary"]["learner_detection"] for r in runs}
     baseline = [r["summary"]["baseline_detection"] for r in runs]

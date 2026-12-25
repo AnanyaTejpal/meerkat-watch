@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>meerkat-watch console</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+       background:var(--navy);color:var(--ink)}
+  header{background:linear-gradient(120deg,#0d2137,#2a3480);padding:24px 20px;
+         border-bottom:3px solid var(--teal)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+  h1{margin:0;font-size:26px;letter-spacing:.3px}
+  .sub{color:var(--muted);margin:6px 0 0}
+  section{margin:24px 0}
+  h2{font-size:17px;border-left:4px solid var(--teal);padding-left:10px;margin:0 0 14px}
+  /* portfolio */
+  .clients{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .client{background:var(--card);border:1px solid var(--line);border-radius:10px;
+          padding:14px;cursor:pointer;transition:border-color .15s}
+  .client:hover{border-color:var(--teal-d)}
+  .client.selected{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+  .cname{font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .csub{color:var(--muted);font-size:12px;margin:2px 0 10px}
+  .cmetrics{display:flex;gap:14px;font-size:13px;color:var(--ink);flex-wrap:wrap}
+  .cmetrics b{color:var(--teal)}
+  .chip{font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px}
+  .band-low{background:rgba(63,178,127,.18);color:var(--safe);border:1px solid var(--safe)}
+  .band-medium{background:rgba(224,169,59,.18);color:var(--susp);border:1px solid var(--susp)}
+  .band-high{background:rgba(224,90,90,.18);color:var(--danger);border:1px solid var(--danger)}
+  .clientbar{background:var(--navy2);border:1px solid var(--line);border-radius:10px;
+             padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+  .clientbar b{font-size:17px}
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+  .stat b{display:block;font-size:26px;color:var(--teal)}
+  .stat span{color:var(--muted);font-size:12px}
+  /* email */
+  .email{background:var(--card);border:1px solid var(--line);border-radius:10px;
+         padding:14px 16px;margin-bottom:10px;cursor:pointer}
+  .email .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .email .meta{min-width:0}.email .subj{font-weight:600}
+  .email .from{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .badge{font-weight:700;font-size:12px;padding:5px 11px;border-radius:20px;white-space:nowrap}
+  .b-safe{background:rgba(63,178,127,.18);color:var(--safe);border:1px solid var(--safe)}
+  .b-suspicious{background:rgba(224,169,59,.18);color:var(--susp);border:1px solid var(--susp)}
+  .b-dangerous{background:rgba(224,90,90,.18);color:var(--danger);border:1px solid var(--danger)}
+  .detail{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+  .detail.open{display:block}
+  .detail .advice{margin-top:8px;color:var(--teal)}
+  .sig{display:inline-block;background:var(--navy2);border:1px solid var(--line);
+       border-radius:6px;padding:3px 8px;font-size:12px;margin:4px 4px 0 0;color:var(--muted)}
+  /* employees */
+  .emp{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .emp .n{width:170px}.emp .n small{color:var(--muted);display:block;font-size:12px}
+  .bar{flex:1;background:var(--navy2);border-radius:6px;height:16px;overflow:hidden;border:1px solid var(--line)}
+  .bar > i{display:block;height:100%}
+  .fill-low{background:var(--safe)}.fill-medium{background:var(--susp)}.fill-high{background:var(--danger)}
+  .emp .v{width:92px;text-align:right;font-size:13px;color:var(--muted)}
+  /* panels / forms */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+  textarea,input,select{width:100%;background:var(--navy2);border:1px solid var(--line);
+       color:var(--ink);border-radius:8px;padding:9px;font:inherit;margin-top:6px}
+  textarea{min-height:90px;resize:vertical}
+  label{font-size:13px;color:var(--muted)}
+  button{background:var(--teal);color:#ffffff;border:0;font-weight:700;padding:10px 18px;
+         border-radius:8px;cursor:pointer;margin-top:12px}
+  button:hover{background:var(--teal-d)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .result{margin-top:14px;display:none}.result.open{display:block}
+  .simbox{background:var(--navy2);border:1px dashed var(--susp);border-radius:8px;padding:14px;margin-top:12px}
+  .simbanner{color:var(--susp);font-weight:700;font-size:12px;margin-bottom:8px}
+  .flag{color:var(--danger);font-size:13px}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:30px 16px}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}
+    .clients{grid-template-columns:1fr}.emp .n{width:130px}}
+</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<header>
+  <div data-mk="scene"></div>
+  <div class="wrap">
+    <a href="index.html" style="color:#ffe6cd;font-size:13px;text-decoration:none">← Overview</a>
+    <h1 style="margin-top:8px">meerkat-watch</h1>
+    <p class="sub">Phishing detection and staff training for all your clients. Demo data only.</p>
+  </div>
+</header>
+
+<div class="wrap console">
+
+  <section>
+    <h2>Client portfolio</h2>
+    <div class="clients" id="clients"></div>
+  </section>
+
+  <div class="clientbar peek"><span data-mk="peek scarf"></span>
+    <div><span class="sub" style="margin:0">Viewing client</span><br><b id="sel-name">—</b>
+      <span class="sub" id="sel-sub"></span></div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <span class="chip" id="sel-band"></span>
+      <button style="margin-top:0" onclick="openReport()">Compliance report</button>
+    </div>
+  </div>
+
+  <section>
+    <h2>Overview</h2>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="half1">
+    <h2>Inbox (click an email for details)</h2>
+    <div id="inbox"></div>
+  </section>
+
+  <section class="half2">
+    <h2>Human risk by employee</h2>
+    <div class="peek"><span data-mk="peek leaf"></span><div class="panel" id="employees"></div></div>
+    <div class="watch"><span data-mk="scarf"></span><span data-mk="wave"></span><p id="watch"></p></div>
+  </section>
+
+  <section>
+    <h2>Retraining loop</h2>
+    <div class="panel peek"><span data-mk="peek"></span><span data-mk="peek leaf" style="position:absolute;right:62px;top:0"></span>
+      <p class="sub" style="margin-top:0">Each round brings in a new phishing tactic, counts
+        what the classifier missed, then retrains it. The dashed line is a copy that is
+        never retrained.</p>
+      <button onclick="runLoop()">Run the loop for this client</button>
+      <div class="result" id="loop-result"></div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div>
+      <h2>Analyze an email</h2>
+      <div class="panel peek"><span data-mk="peek left"></span>
+        <label>Subject<input id="a-subj" placeholder="Urgent RTGS transfer"></label>
+        <label>From name<input id="a-name" placeholder="A known colleague"></label>
+        <label>From address<input id="a-addr" placeholder="ceo@lookalike-domain.com"></label>
+        <label>Body<textarea id="a-body" placeholder="Paste the email text…"></textarea></label>
+        <button onclick="analyze()">Analyze against this client</button>
+        <div class="result" id="a-result"></div>
+      </div>
+    </div>
+    <div>
+      <h2>Run a training simulation</h2>
+      <div class="panel peek"><span data-mk="peek cap"></span>
+        <p class="sub" style="margin-top:0">Shows an example test email for one employee.
+          Nothing is sent.</p>
+        <label>Employee<select id="s-emp"></select></label>
+        <label>Difficulty
+          <select id="s-diff"><option>easy</option><option selected>medium</option><option>hard</option></select>
+        </label>
+        <button onclick="simulate()">Generate simulation</button>
+        <div class="result" id="s-result"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div data-mk="parade"></div>
+<footer>Demo clients and data.<br><button id="motion">Pause animation</button></footer>
+
+<script src="api.js"></script>
+<script src="meerkats.js"></script>
+<script>
+const esc = s => (s??"").replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const signed = n => (n < 0 ? '' : '+') + n;
+const showError = (id, err) => {
+  const el = document.getElementById(id);
+  el.classList.add('open'); el.textContent = err.message;
+};
+const POSE = {safe: 'wave', suspicious: 'glass', dangerous: 'alarm'};
+let current = null;
+
+async function load(){
+  const data = await api('');
+  renderPortfolio(data.clients);
+  if(data.clients.length) selectClient(data.clients[0].id);
+}
+
+function renderPortfolio(list){
+  document.getElementById('clients').innerHTML = list.map((c,i)=>`
+    <div class="client${c.id===current?' selected':''}" id="client-${c.id}" onclick="selectClient('${c.id}')">
+      <div class="cname">${esc(c.name)}<span class="chip band-${c.band}">${c.band}</span></div>
+      <div class="csub">${esc(c.sector)} · ${esc(c.domain)}</div>
+      <div class="cmetrics"><span>${c.employees} staff</span>
+        <span><b>${c.dangerous}</b> dangerous</span>
+        <span>risk <b>${c.avg_human_risk}</b></span></div>
+      ${mk(["wave scarf", "leaf", "right scarf"][i % 3])}
+    </div>`).join('');
+}
+
+async function selectClient(cid){
+  current = cid;
+  document.querySelectorAll('.client').forEach(e=>e.classList.toggle('selected', e.id==='client-'+cid));
+  ['loop-result','a-result','s-result'].forEach(id=>{const e=document.getElementById(id);e.classList.remove('open');e.innerHTML='';});
+  let inbox, emps, stats;
+  try {
+    [inbox, emps, stats] = await Promise.all([
+      api(`/${cid}/inbox`), api(`/${cid}/employees`), api(`/${cid}/stats`)]);
+  } catch(err) {
+    if(cid === current) showError('inbox', err);
+    return;
+  }
+  if(cid !== current) return;   // another client was picked while this loaded
+  document.getElementById('sel-name').textContent = stats.name;
+  document.getElementById('sel-sub').textContent = `  ${stats.sector} · ${stats.domain}`;
+  const band = document.getElementById('sel-band');
+  band.textContent = stats.band; band.className = 'chip band-' + stats.band;
+  renderStats(stats); renderInbox(inbox); renderEmployees(emps);
+  document.getElementById('s-emp').innerHTML =
+    emps.map(e=>`<option value="${esc(e.email)}">${esc(e.name)} (${esc(e.role)})</option>`).join('');
+}
+
+function renderStats(s){
+  const cards = [['Emails checked', s.scanned], ['Dangerous', s.dangerous],
+    ['Suspicious', s.suspicious], ['Avg human risk', s.avg_human_risk+'/100']];
+  document.getElementById('watch').textContent = `${s.dangerous} dangerous and ${s.suspicious} suspicious in this inbox.`;
+  document.getElementById('stats').innerHTML =
+    cards.map(([l,v])=>`<div class="stat peek">${mkPeek()}<b>${v}</b><span>${l}</span></div>`).join('');
+  document.querySelectorAll('#stats b').forEach(countUp);
+}
+
+function emailCard(e, i){
+  const a = e.analysis;
+  const sigs = a.signals.map(s=>`<span class="sig">${esc(s.reason)}</span>`).join('') || '<span class="sig">no signals</span>';
+  return `<div class="email" style="--i:${i}" onclick="this.querySelector('.detail').classList.toggle('open')">
+    <div class="row">
+      <div class="who">${mk(POSE[a.verdict])}</div>
+      <div class="meta"><div class="subj">${esc(e.subject)}</div>
+        <div class="from">${esc(e.from_name)} &lt;${esc(e.from_addr)}&gt;</div></div>
+      <span class="badge b-${a.verdict}">${a.verdict.toUpperCase()} · ${a.score}</span>
+    </div>
+    <div class="detail">
+      <div><b>Why:</b> ${esc(a.explanation)}</div>
+      <div class="advice"><b>What to do:</b> ${esc(a.advice)}</div>
+      <div style="margin-top:8px">${sigs}</div>
+    </div></div>`;
+}
+function renderInbox(list){ document.getElementById('inbox').innerHTML = list.map(emailCard).join(''); }
+function openReport(){ if(current) location.href = 'report.html?client=' + current; }
+
+function renderEmployees(list){
+  document.getElementById('employees').innerHTML = list.map(e=>`
+    <div class="emp"><div class="face">${mk(e.band === 'high' ? 'alarm' : '')}</div>
+      <div class="n">${esc(e.name)}<small>${esc(e.role)} · ${e.tests} tests</small></div>
+      <div class="bar"><i class="fill-${e.band}" style="width:${e.human_risk}%"></i></div>
+      <div class="v">${e.human_risk}/100 ${e.band}</div>
+    </div>`).join('');
+}
+
+async function runLoop(){
+  const cid = current;
+  if(!cid) return;
+  const el = document.getElementById('loop-result');
+  el.classList.add('open'); el.innerHTML = `<div class="busy">${mk('digging').repeat(5)}</div><p class="sub">Running…</p>`;
+  try {
+    const d = await api(`/${cid}/loop`);
+    if(cid !== current) return;
+    el.innerHTML = loopChart(d) + loopCaption(d);
+    climb(document.getElementById('climber'), linePoints(d.curve, 'learner_detection'), 2600);
+  } catch(err) { if(cid === current) showError('loop-result', err); }
+}
+
+const x0=58, x1=600, y0=18, y1=205;
+const py = v => y1 - v/100*(y1-y0);
+const linePoints = (c, key) => c.map((p,i) => [x0 + i*(x1-x0)/Math.max(1, c.length-1), py(p[key])]);
+
+function loopChart(d){
+  const c = d.curve, R = c.length - 1;
+  const px = i => x0 + (R ? i*(x1-x0)/R : 0);
+  const line = key => linePoints(c, key).map(p => p.map(n => n.toFixed(1)).join()).join(' ');
+  const grid = [0,25,50,75,100].map(v=>`
+    <line x1="${x0}" y1="${py(v)}" x2="${x1}" y2="${py(v)}" stroke="var(--line)" stroke-width="1"/>
+    <text x="${x0-8}" y="${py(v)+4}" fill="var(--muted)" font-size="11" text-anchor="end">${v}</text>`).join('');
+  const xlabels = c.map((p,i)=>`<text x="${px(i)}" y="228" fill="var(--muted)" font-size="11" text-anchor="middle">R${i}</text>`).join('');
+  const dots = c.map((p,i)=>`<circle cx="${px(i)}" cy="${py(p.learner_detection)}" r="4" fill="var(--teal)" class="dot" style="--i:${i}"/>`).join('');
+  return `<svg viewBox="0 -52 660 302" style="width:100%;height:auto;margin-top:10px">
+    ${grid}
+    <polyline points="${line('baseline_detection')}" fill="none" stroke="var(--base)" stroke-width="2" stroke-dasharray="6 4"/>
+    <polyline points="${line('learner_detection')}" fill="none" stroke="var(--teal)" stroke-width="3" class="draw" pathLength="1"/>
+    ${dots}${xlabels}
+    <g id="climber">${mk('wave scarf', `x="${x1-24}" y="${py(c[R].learner_detection)-66}" width="48" height="62"`)}</g>
+    ${mk('left', `x="${x1-19}" y="${py(c[R].baseline_detection)-53}" width="38" height="49"`)}
+    <text x="${x0}" y="4" fill="var(--muted)" font-size="11">detection rate %</text>
+    <rect x="58" y="-34" width="12" height="3" fill="var(--teal)"/><text x="76" y="-29" fill="var(--ink)" font-size="11">retrained</text>
+    <rect x="58" y="-20" width="12" height="3" fill="var(--base)"/><text x="76" y="-15" fill="var(--ink)" font-size="11">never retrained</text>
+  </svg>`;
+}
+
+function loopCaption(d){
+  const s = d.summary;
+  const misses = d.curve.filter(c=>c.misses!==null).map(c=>c.misses).join(', ');
+  return `<p style="margin:10px 0 0">After ${d.rounds} rounds the retrained classifier catches
+    <b style="color:var(--teal)">${s.learner_detection}%</b> of the test emails, against
+    <b style="color:var(--base)">${s.baseline_detection}%</b> without retraining
+    (${signed(s.lift)} points). False positives: <b>${s.learner_fp}%</b>.
+    <br><span class="sub">Missed per round before retraining: ${misses}.
+    The test emails cover ${d.total_families} tactics and use wording not seen in training.</span></p>`;
+}
+
+async function analyze(){
+  const cid = current;
+  if(!cid) return;
+  let a;
+  try {
+    a = await api(`/${cid}/analyze`, {subject: val('a-subj'), from_name: val('a-name'),
+      from_addr: val('a-addr'), body: val('a-body')});
+  } catch(err) { if(cid === current) showError('a-result', err); return; }
+  if(cid !== current) return;
+  const el = document.getElementById('a-result'); el.classList.add('open');
+  el.innerHTML = `<div class="verdict">${mk(POSE[a.verdict])}<div><span class="badge b-${a.verdict}">${a.verdict.toUpperCase()} · ${a.score}</span>
+    <p><b>Why:</b> ${esc(a.explanation)}</p>
+    <p class="advice"><b>What to do:</b> ${esc(a.advice)}</p></div></div>`;
+}
+
+async function simulate(){
+  const cid = current;
+  if(!cid) return;
+  let a;
+  try {
+    a = await api(`/${cid}/simulate`, {employee_email: val('s-emp'), difficulty: val('s-diff')});
+  } catch(err) { if(cid === current) showError('s-result', err); return; }
+  if(cid !== current) return;
+  const el = document.getElementById('s-result'); el.classList.add('open');
+  el.innerHTML = `<div class="simbox">
+    <div class="simbanner">${esc(a.banner)}</div>
+    <div><b>From:</b> ${esc(a.from_name)} &lt;${esc(a.from_addr)}&gt;</div>
+    <div><b>To:</b> ${esc(a.to)}</div>
+    <div><b>Subject:</b> ${esc(a.subject)}</div>
+    <p>${esc(a.body)}</p>
+    <div><b>Red flags:</b></div>
+    ${a.red_flags.map(f=>`<div class="flag">• ${esc(f)}</div>`).join('')}
+  </div>`;
+}
+
+const val = id => document.getElementById(id).value;
+load().catch(err => showError('clients', err));
+</script>
+</body>
+</html>

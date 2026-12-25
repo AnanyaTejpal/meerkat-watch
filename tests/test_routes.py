@@ -10,8 +10,8 @@ def test_landing_is_the_front_page():
     assert r.status_code == 200
     body = r.text
     assert "meerkat-watch" in body
-    assert "/console" in body
-    assert "/report?client=kesarwood" in body
+    assert "console.html" in body
+    assert "report.html?client=kesarwood" in body
 
 
 def test_console_and_report_pages_serve():
@@ -42,5 +42,5 @@ def test_oversized_email_is_rejected():
 
 
 def test_static_files_serve():
-    for name in ("theme.css", "meerkats.js"):
-        assert client.get(f"/static/{name}").status_code == 200
+    for name in ("theme.css", "meerkats.js", "api.js", "console.html", "report.html"):
+        assert client.get(f"/{name}").status_code == 200

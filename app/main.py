@@ -12,7 +12,6 @@ from . import data, detector, loop, report, scoring, simulator
 
 app = FastAPI(title="meerkat-watch", version="0.2.0")
 STATIC = Path(__file__).parent / "static"
-app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
 class EmailIn(BaseModel):
@@ -59,12 +58,12 @@ def _summary(client):
 
 @app.get("/")
 def home():
-    return FileResponse(STATIC / "landing.html")
+    return FileResponse(STATIC / "index.html")
 
 
 @app.get("/console")
 def console():
-    return FileResponse(STATIC / "index.html")
+    return FileResponse(STATIC / "console.html")
 
 
 @app.get("/report")
@@ -125,3 +124,7 @@ def compliance_report(cid: str):
     client = _client_or_404(cid)
     loop_result = loop.run_loop(rounds=5, seed=client["loop_seed"])
     return report.build(client, loop_result, date.today().strftime("%B %Y"))
+
+
+# last, so the routes above win
+app.mount("/", StaticFiles(directory=STATIC), name="static")

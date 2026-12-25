@@ -14,6 +14,8 @@ uvicorn app.main:app --reload
 Then open http://127.0.0.1:8000. The console is at `/console`, and there's a printable
 report per client at `/report?client=kesarwood` (or `dantika`, `hisaabdeep`).
 
+The same pages also run on Streamlit: `streamlit run streamlit_app.py`
+
 Tests: `python -m pytest -q`
 
 ## How detection works
@@ -54,6 +56,8 @@ The figures at the top of the landing page:
 The retraining results are this project's own, measured on made-up emails.
 
 ## Deploying
+
+On Streamlit Community Cloud, pick this repo and set the main file to `streamlit_app.py`.
 
 `render.yaml` works as a Render blueprint. `Procfile` and `runtime.txt` cover
 Heroku-style hosts.
