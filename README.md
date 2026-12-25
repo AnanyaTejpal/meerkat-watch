@@ -6,6 +6,8 @@ Phishing detection and staff training for small businesses, run from one console
 IT provider that looks after them. It's a prototype: the companies, people and emails
 in it are all made up.
 
+[![The client console, with the inbox and staff risk scores](images/console.png)](https://meerkat-watch.streamlit.app/)
+
 ## Running it
 
 ```bash
